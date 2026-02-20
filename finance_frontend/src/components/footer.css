@@ -1,0 +1,32 @@
+.footer {
+    margin-top: 50px;
+    background-color: #0B1C2D;
+    color: white;
+    padding: 20px 60px;
+}
+
+.footer-content{
+    display: flex;
+    justify-content: space-between;
+    align-items:center;
+}
+
+.footer-links {
+  display: flex;
+  gap: 25px;
+  font-size: 14px;
+  color: #ccc;
+  cursor: pointer;
+}
+
+.footer-links span:hover {
+  color: white;
+}
+
+@media (max-width: 768px) {
+  .footer-content {
+    flex-direction: column;
+    gap: 10px;
+    text-align: center;
+  }
+}

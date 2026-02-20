@@ -1,0 +1,98 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+nav{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: white;
+    padding: 20px 60px;
+    border-bottom: 1px solid #DCDCDC;
+    border-radius: 30px
+}
+
+nav ul{
+    display: flex;
+    list-style: none;
+    gap: 40px;
+}
+
+.logo{
+    font-size: 20px;
+    font-weight: bold;
+    color: #0B1C2D;
+}
+
+.login-btn{
+    padding: 8px 18px;
+    border: 1px solid #2563EB;
+    background: transparent;
+    color: #2563EB;
+    border-radius: 8px;
+    cursor: pointer;
+}
+.signup-btn {
+  padding: 8px 18px;
+  border: none;
+  background-color: #0B1C2D;
+  color: white;
+  border-radius: 8px;
+  cursor: pointer;
+  margin-left: 10px;
+}
+
+.hamburger {
+  display: none;
+  font-size: 24px;
+  cursor: pointer;
+}
+
+.mobile-buttons{
+    display: none;
+}
+
+@media (max-width: 768px) {
+
+  .nav-links {
+    position: absolute;
+    top: 70px;
+    right: 0;
+    background: white;
+    flex-direction: column;
+    width: 200px;
+    padding: 20px;
+    gap: 20px;
+    display: none;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+  }
+
+  .nav-links.active {
+    display: flex;
+  }
+
+  .nav-btn{
+    display: none;
+  }
+
+  .mobile-buttons{
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    }
+
+  .hamburger {
+    display: block;
+  }
+}
+
+.login-btn:hover{
+    background: #2563EB;
+    color: white;
+}
+
+.signup-btn:hover{
+    opacity: 0.85;
+}
