@@ -16,7 +16,7 @@ function Login() {
     e.preventDefault();
 
     try {
-      const response = await fetch("http://localhost:5000/login", {
+      const response = await fetch("http://192.168.1.8:5000/login", {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
@@ -31,8 +31,7 @@ function Login() {
 
       if (response.ok) {
         localStorage.setItem("token", data.access_token);
-        alert("Login Successful");
-        navigate("/");
+        navigate("/dashboard");
       } else {
         alert(data.msg || data.message || "Login failed");
       }

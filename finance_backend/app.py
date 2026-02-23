@@ -55,6 +55,7 @@ def signup():
         cursor.close()
         connection.close()
 
+
 # Login Route
 @app.route("/login", methods=["POST"])
 def login():
@@ -73,7 +74,7 @@ def login():
         stored_hash = user[3]
         user_id =user[0]
         if bcrypt.checkpw(password.encode('utf-8'), stored_hash.encode('utf-8')):
-            access_token = create_access_token(identity=user_id)
+            access_token = create_access_token(identity=str(user_id))
             return jsonify({
                 "message": "Login successful",
                 "access_token": access_token
@@ -84,6 +85,64 @@ def login():
         cursor.close()
         connection.close()
 
+# Add Transaction
+@app.route("/transaction", methods=["POST"])
+@jwt_required()
+def add_transaction():
+    user_id = get_jwt_identity()
+    data = request.json
+    type=data.get("type")
+    amount = data.get("amount")
+    category = data.get("category")
+    discription = data.get("discription")
+    date = data.get("date")
+    payment_method = data.get("paymentMethod")
+    if not type or not amount:
+        return jsonify({"message":"Type and Amount needed"}),400
+    connection = get_db_connection()
+    cursor = connection.cursor()
+    cursor.execute("SELECT type, amount FROM transactions WHERE user_id = %s", (user_id,))
+    all_transaction = cursor.fetchall()
+    total_income = 0
+    total_expense = 0
+
+    for txn in all_transaction:
+        if txn[0] == "income":
+            total_income += float(txn[1])
+        elif txn[0] == "expense":
+                total_expense += float(txn[1])
+
+    net_balance = total_income - total_expense
+
+    if type == "expense" and float(amount) > net_balance:
+        return jsonify({"message": "Not enough balance"}), 400
+    try:
+        cursor.execute("INSERT INTO transactions (user_id, type, amount, category, description, payment_method, created_at) VALUES (%s, %s, %s, %s, %s, %s, %s)", (user_id, type, amount, category, discription, payment_method, date))
+        connection.commit()
+        return jsonify({"message": "Transaction added successfully"}), 201
+    finally:
+        cursor.close()
+        connection.close()
+
+# Transaction History
+@app.route("/transactions", methods=["GET"])
+@jwt_required()
+def get_transactions():
+    connection = get_db_connection()
+    cursor = connection.cursor()
+    user_id = get_jwt_identity()
+    cursor.execute("""
+        SELECT id, type, amount, category, created_at
+        FROM transactions
+        WHERE user_id = %s
+        ORDER BY created_at DESC
+    """, (user_id,))
+
+    transactions = cursor.fetchall()
+    return jsonify(transactions), 200
+    
+
+
 
 if __name__ == "__main__":
-    app.run(debug=True)
+    app.run(host="0.0.0.0", port=5000, debug=True)
